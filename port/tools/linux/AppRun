@@ -12,8 +12,9 @@ missing=$(ldd "$app" 2>/dev/null | sed -n 's/^[[:space:]]*\([^[:space:]]*\) => n
 [ -n "$missing" ] || exit "$code"
 message="VSRustium cannot start: these libraries are missing:
 $missing
-Install WebKitGTK 4.1 and GTK 3 from your distribution, on Ubuntu and Debian:
-  sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0"
+Install the packages that provide them. VSRustium needs WebKitGTK 4.1, GTK 3 and OpenSSL 3:
+  Ubuntu, Debian: sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0t64 libssl3t64
+  Fedora: sudo dnf install webkit2gtk4.1 gtk3 openssl3-libs"
 printf '%s\n' "$message" >&2
 if [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
   if command -v zenity >/dev/null 2>&1; then
